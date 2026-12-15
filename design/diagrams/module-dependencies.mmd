@@ -1,0 +1,25 @@
+flowchart TD
+  auth[auth]
+  jobs[jobs]
+  resumes[resumes]
+  processing[processing]
+  candidates[candidates]
+  matching[matching]
+  reviews[reviews]
+  reports[reports]
+  audit[audit]
+  settings[settings]
+  jobs --> auth
+  resumes --> auth
+  resumes --> jobs
+  processing --> resumes
+  candidates --> resumes
+  matching --> jobs
+  matching --> candidates
+  reviews --> matching
+  reports --> matching
+  reports --> reviews
+  settings --> auth
+  audit -.-> auth
+  audit -.-> jobs
+  audit -.-> resumes

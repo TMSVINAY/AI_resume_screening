@@ -1,0 +1,14 @@
+flowchart TB
+  U[Browser] -->|HTTPS| P[Reverse proxy]
+  P --> W[Next.js web]
+  P --> A[FastAPI api]
+  W -->|session cookie /api/v1| A
+  A --> DB[(PostgreSQL 16 + pgvector)]
+  A --> R[(Redis)]
+  A --> S[(Object storage: private bucket)]
+  R --> WK[Celery workers]
+  WK --> DB
+  WK --> S
+  A -. optional .-> LLM[LLM provider via ai_gateway]
+  WK -. optional .-> LLM
+  B[Celery beat] --> R

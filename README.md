@@ -1,199 +1,133 @@
-AI Resume Screening System
-📌 Project Overview
+# AI Resume Screening & Candidate Matching System
 
-The AI Resume Screening System is an AI-powered application that automates the initial resume screening process for recruiters and HR teams.
+A specification repository for an AI-powered recruitment platform. HR teams and
+recruiters upload resumes, create jobs, extract candidate information, and
+compare candidates with job requirements. The system produces a transparent
+match score, matched and missing skills, and an AI summary. **Recruiters make
+all hiring decisions.**
 
-The system analyzes uploaded resumes, extracts important candidate information, identifies skills, and compares candidate profiles with a given job description.
+> **This repository contains documentation only. No application code exists yet.**
+> Do not add application code, database migrations or dependencies until a phase
+> in `docs/10-implementation/` is approved for development.
 
-It helps recruiters save time, reduce manual work, and identify suitable candidates more efficiently.
+---
 
-🎯 Objectives
-Automate the resume screening process.
-Extract candidate information from resumes.
-Identify technical and soft skills.
-Match candidate skills with job requirements.
-Generate AI-powered candidate summaries.
-Rank candidates based on job relevance for human review.
-✨ Key Features
-Resume Upload
-Upload resumes in PDF or DOCX format.
-Support multiple resume uploads.
-Information Extraction
-Extract candidate name.
-Extract email address and phone number.
-Identify educational qualifications.
-Extract work experience.
-Identify technical skills.
-Job Description Analysis
-Accept job descriptions from recruiters.
-Extract required skills and qualifications.
-Identify important job requirements.
-AI Resume Matching
-Compare resumes with job descriptions.
-Identify matching and missing skills.
-Generate candidate suitability summaries.
-Calculate a relevance score.
-Candidate Ranking
-Display candidates based on job relevance.
-Show extracted information.
-Allow recruiters to review candidate profiles.
-Report Generation
-Generate candidate screening reports.
-Display candidate skills and experience.
-Provide matching insights.
-🛠️ Technology Stack
+## 1. For NAAIORG Development Agents — Start Here
 
-The following technologies can be used:
+NAAIORG agents receive this repository URL and branch (`dev`). Read the files in
+this order before writing any code.
 
-Technology	Purpose
-Python	Backend development
-Streamlit	User interface
-NLP	Resume text processing
-Large Language Model API	AI-based analysis
-PyPDF2 / pdfplumber	PDF text extraction
-python-docx	DOCX processing
-Pandas	Data processing
-Scikit-learn	Similarity scoring
-⚙️ Project Workflow
-Recruiter uploads candidate resumes.
-Recruiter enters the job description.
-System extracts text from uploaded resumes.
-AI identifies candidate information and skills.
-System analyzes the job requirements.
-Resume content is compared with the job description.
-System generates relevance scores and summaries.
-Recruiter reviews the results and makes the final decision.
-📂 Project Structure
-text
-AI-Resume-Screening/
+| Step | Read this | Why |
+|---|---|---|
+| 1 | This README | Rules, boundaries, map |
+| 2 | `PROJECT_OVERVIEW.md` | One-page product summary and goals |
+| 3 | `docs/10-implementation/phase-index.md` | Which phase you are in, and what each phase owns |
+| 4 | `docs/10-implementation/development-roadmap.md` | Phase order, dependencies and gates |
+| 5 | `docs/10-implementation/phase-N/README.md` | The full requirement for your phase |
+| 6 | Referenced docs in `docs/01-*` to `docs/09-*` | Detailed rules for your phase |
+| 7 | `docs/02-architecture/architecture-decisions/` | Decisions that are already fixed |
+| 8 | `docs/10-implementation/phase-N/README.md` → "Acceptance Criteria" and "Definition of Done" | How your work is judged |
+
+**Rules for agents:**
+
+1. Work on **one phase only**. Each phase lists explicit out-of-scope items. Do
+   not build them early.
+2. Follow the documents. Do not invent business behaviour. If a requirement is
+   unclear or missing, record it in `docs/10-implementation/open-questions.md`
+   and stop that item. Do not guess silently.
+3. Do not change files in `docs/` to match your code. Docs are the source of
+   truth. If a doc is wrong, log it in `open-questions.md`.
+4. Do not calculate suitability from protected or personal traits: name, photo,
+   age, gender, nationality, religion, marital status, address details beyond
+   region, or any proxy. See `docs/06-ai-and-matching/bias-and-fairness.md`.
+5. AI output helps recruiters. It never auto-rejects or auto-hires.
+6. Never commit real resumes, personal data, API keys, passwords or secrets.
+   Use synthetic data from `examples/synthetic-resumes/` only.
+7. Every phase must pass its own acceptance criteria and Definition of Done
+   before the next phase starts.
+
+**Branch policy (proposed):** `dev` is the integration branch for development.
+`main` is for reviewed, released documentation. Open a pull request from a
+feature branch into `dev`. See `CONTRIBUTING.md`.
+
+---
+
+## 2. Repository Map
+
+```text
+.
+├── README.md                      This file
+├── PROJECT_OVERVIEW.md            Product summary, goals, core rules
+├── CHANGELOG.md                   Change history of the documentation
+├── CONTRIBUTING.md                How to change docs and code
+├── LICENSE                        MIT (proposed — see open questions)
+├── .gitignore  .editorconfig      Repository hygiene
 │
-├── app.py
-├── requirements.txt
-├── README.md
-├── .env.example
+├── docs/
+│   ├── legacy/                    Archived original README
+│   ├── 01-product/                PRD, personas, journeys, FRs, NFRs, rules, scope
+│   ├── 02-architecture/           System, stack, components, data flow, AI, security, ADRs
+│   ├── 03-database/               Schema, ER diagram, tables, relationships, indexing
+│   ├── 04-api/                    REST API contract per domain
+│   ├── 05-ui-ux/                  Design system, navigation, pages, components
+│   ├── 06-ai-and-matching/        Parsing, extraction, matching, scoring, ethics
+│   ├── 07-security-and-compliance/ Auth, data protection, retention, uploads, audit
+│   ├── 08-testing/                Strategy, scenarios, API, AI, security, acceptance
+│   ├── 09-deployment/             Environments, config, deployment, backup, monitoring
+│   └── 10-implementation/         Roadmap, phase index, phases 1–7, open questions
 │
-├── uploads/
-│
-├── modules/
-│   ├── resume_parser.py
-│   ├── text_extractor.py
-│   ├── skill_extractor.py
-│   ├── job_analyzer.py
-│   └── resume_matcher.py
-│
-├── utils/
-│   ├── ai_helper.py
-│   └── report_generator.py
-│
-└── reports/
+├── design/                        Wireframe/mockup/screenshot/asset registers
+│   └── diagrams/                  Mermaid source diagrams
+├── examples/                      Synthetic JD, resumes and expected outputs
+└── templates/                     Reusable document templates
+```
 
-🚀 Installation and Setup
-1. Clone the Repository
-bash
-git clone <your-repository-url>
+---
 
-2. Navigate to the Project Folder
-bash
-cd AI-Resume-Screening
+## 3. Product Summary
 
-3. Create a Virtual Environment
-bash
-python -m venv venv
+- **Who uses it:** HR managers, recruiters, system administrators.
+- **Main flow:** create job → upload resumes (PDF/DOCX) → parse and extract
+  candidate data → match against job requirements → review scores, skills gap
+  and AI summary → shortlist or reject (human decision) → view reports.
+- **Core rules:**
+  - Human-in-the-loop. The system assists; it does not decide.
+  - Transparent scoring with a breakdown and evidence for every score.
+  - "Not found in resume" is never treated as "candidate lacks this skill".
+  - Configurable scoring weights, documented defaults, and an explanation of
+    why each weight exists.
+- **Target stack (recommended, see ADR-0001):** Next.js (TypeScript) frontend,
+  FastAPI (Python) backend, PostgreSQL 16 + `pgvector`, Redis + Celery workers,
+  S3-compatible object storage. Details in
+  `docs/02-architecture/technology-stack.md`.
 
+---
 
-Activate it:
+## 4. Documentation Index
 
-Windows:
+| Folder | Key documents |
+|---|---|
+| `docs/01-product` | `product-requirements.md`, `functional-requirements.md`, `non-functional-requirements.md`, `business-rules.md` |
+| `docs/02-architecture` | `system-architecture.md`, `technology-stack.md`, `ai-architecture.md`, `resume-processing-pipeline.md`, `security-architecture.md` |
+| `docs/03-database` | `database-design.md`, `entity-relationship-diagram.md`, `table-definitions.md` |
+| `docs/04-api` | `api-overview.md`, plus one file per domain |
+| `docs/05-ui-ux` | `design-guidelines.md`, `navigation-structure.md`, `page-specifications.md`, `screens/*` |
+| `docs/06-ai-and-matching` | `matching-algorithm.md`, `scoring-methodology.md`, `explainability.md`, `bias-and-fairness.md` |
+| `docs/07-security-and-compliance` | `authentication-and-authorization.md`, `resume-data-protection.md`, `file-upload-security.md`, `audit-logging.md` |
+| `docs/08-testing` | `test-strategy.md`, `acceptance-criteria.md`, `ai-evaluation-testing.md` |
+| `docs/09-deployment` | `environment-strategy.md`, `deployment-architecture.md`, `backup-and-recovery.md` |
+| `docs/10-implementation` | `development-roadmap.md`, `phase-index.md`, `phase-1`…`phase-7`, `open-questions.md` |
 
-bash
-venv\Scripts\activate
+---
 
+## 5. Project Status
 
-Linux / macOS:
+| Item | Value |
+|---|---|
+| Stage | Specification complete; implementation not started |
+| Branch | `dev` |
+| Phases defined | 7 |
+| Phases implemented | 0 |
+| Sample data | `examples/` (synthetic only) |
 
-bash
-source venv/bin/activate
-
-4. Install Dependencies
-bash
-pip install -r requirements.txt
-
-5. Configure Environment Variables
-
-Create a .env file and add your AI API key:
-
-env
-AI_API_KEY=your_api_key_here
-
-
-Never upload your actual API key to GitHub.
-
-6. Run the Application
-bash
-streamlit run app.py
-
-📊 Expected Output
-
-The application should display:
-
-Candidate name
-Email address
-Contact information
-Education details
-Work experience
-Extracted skills
-Matching skills
-Missing required skills
-Job relevance score
-AI-generated candidate summary
-📋 Project Requirements
-
-The completed project must:
-
-Accept PDF and DOCX resumes.
-Accept a job description.
-Extract candidate information accurately.
-Identify relevant skills.
-Compare resumes against job requirements.
-Generate candidate summaries.
-Display candidate matching scores.
-Provide a simple and user-friendly interface.
-📦 Deliverables
-
-The development team must submit:
-
-Complete source code.
-README.md documentation.
-requirements.txt file.
-Working application.
-Screenshots of the application.
-Sample resumes for testing.
-Project demonstration video.
-⚠️ Important Note
-
-The AI-generated matching score is only an initial screening aid. It should not be treated as a measure of a candidate's overall ability or suitability.
-
-The system must not rank or reject candidates based on protected characteristics or unrelated personal information. Recruiters must review applications and make final hiring decisions.
-
-Candidate resumes contain personal information. Store them securely, restrict access, and delete them according to the organisation's retention policy.
-
-🔮 Future Enhancements
-Integration with HR management systems.
-Automated interview scheduling.
-Candidate database management.
-Recruiter dashboard and analytics.
-Multi-language resume support.
-Automated email notifications.
-👨‍💻 Project Information
-
-Project Name: AI Resume Screening System
-
-Category: AI & Automation
-
-Project Type: Mini Project
-
-Domain: Human Resource Management (HR)
-
-Status: In Development
-
-Built to simplify and automate the recruitment process using Artificial Intelligence.
+See `CHANGELOG.md` for the history of this repository.

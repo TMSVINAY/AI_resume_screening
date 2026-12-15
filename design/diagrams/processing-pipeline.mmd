@@ -1,0 +1,25 @@
+flowchart LR
+  A[Upload] --> B[Validate]
+  B -->|reject| X1[failed: invalid_type / too_large / corrupt_file / encrypted_file]
+  B --> C[Deduplicate by sha256]
+  C -->|duplicate| X2[link existing resume]
+  C --> D[Store private object]
+  D --> E[queued]
+  E --> F[validating]
+  F --> G[extracting_text: PDF / DOCX]
+  G -->|text too low| H[OCR fallback]
+  H -->|still low or OCR unavailable| N1[needs_review: low_text / ocr_unavailable]
+  G --> I[quality check]
+  H --> I
+  I --> J[extracting_data: structured extraction]
+  J --> K[matching: score + breakdown]
+  K --> L[summary: template or LLM]
+  L --> M[completed]
+  J -->|low quality| N2[needs_review: low_quality]
+  J -->|error| X3[failed: extraction_failed]
+  K -->|error| X4[failed: matching_failed]
+  N1 --> RT[retry max 3]
+  N2 --> RT
+  X3 --> RT
+  X4 --> RT
+  RT --> E
